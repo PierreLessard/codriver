@@ -11,7 +11,7 @@ const MESSAGES = {
 export const pings: Command = {
   definition: new SlashCommandBuilder()
     .setName('pings')
-    .setDescription('Turn Co-Driver mentions (recaps, nudges) on or off for you')
+    .setDescription('Turn Co-Driver mentions (recaps, nudges) on or off for you (unofficial rally52 bot)')
     .setContexts(InteractionContextType.Guild)
     .addSubcommand((s) => s.setName('off').setDescription("Don't mention me"))
     .addSubcommand((s) => s.setName('on').setDescription('Mention me again (default)'))

@@ -3,7 +3,9 @@
 A Discord bot for friends who race the daily stage on [rally52.com](https://rally52.com). Paste your
 result in a channel and Co-Driver keeps the leaderboard, streaks, medals and a daily recap.
 
-> Co-Driver is unofficial and not affiliated with rally52.
+> **Unofficial fan project.** Co-Driver is not affiliated with, endorsed by or supported by rally52.
+> It only reads results that players choose to paste, and never connects to the game.
+> See [what it does and doesn't do](NOTICE.md).
 
 ## How it works
 
@@ -42,8 +44,8 @@ Only the stage number and the time are required. The rest is shown when it's the
 | `/setup` | Choose the channel and options *(Manage Server)* |
 | `/board` | Clear or restore times on a day's board *(Manage Server)* |
 
-Days roll over at 00:00 UTC, like the game. The day boards rank best times. The week and all-time
-boards use points: 1 for each day raced, plus 1 for each driver you beat or tied that day.
+Days roll over at 00:00 UTC. The day boards rank best times. The week and all-time boards use points:
+1 for each day raced, plus 1 for each driver you beat or tied that day.
 
 ## Host it yourself
 
@@ -86,11 +88,27 @@ the recap delay, the weekly recap, reminders, lead callouts and attempt summarie
   bot runs.
 - **Always on:** [`deploy/`](deploy/) has systemd units and a Caddy example for a Linux server.
 
+## Being a good neighbour
+
+Co-Driver is a notebook for friends, not a way into the game:
+
+- It makes no requests to rally52, and doesn't scrape, automate, embed or modify anything.
+- It uses none of the game's art, sound or code, and sends players to
+  [rally52.com](https://rally52.com) to play.
+- Its leaderboards are self-reported and just for fun. They aren't official results.
+- It's free and non-commercial.
+
+If you host it, please read [NOTICE.md](NOTICE.md), follow the game's
+[fair play rules](https://rally52.com/fair-play), and don't present your bot as official. If you run
+rally52 and would like something changed, please
+[open an issue](https://github.com/PierreLessard/codriver/issues).
+
 ## Privacy
 
 Co-Driver stores Discord IDs, display names, times and the details in a share. It doesn't store
-message text, has no analytics, and sends nothing to rally52. `/forget-me` deletes a player's data
-from the database; backups keep it until they're rotated out.
+message text, and has no analytics. The web leaderboard, if you run it, can be read by anyone with
+the link. `/forget-me` deletes a player's data from the database; backups keep it until they're
+rotated out.
 
 ## Development
 
@@ -104,4 +122,4 @@ Issues and pull requests are welcome.
 
 ## License
 
-[MIT](LICENSE). rally52 and its name belong to their owners.
+[MIT](LICENSE), for Co-Driver's own code. RALLY52 and its name belong to their owner.

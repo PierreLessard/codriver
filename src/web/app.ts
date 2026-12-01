@@ -122,8 +122,8 @@ function page(title: string, body: Html): string {
 <body><main>
 ${body}
 <footer>
-<p>Co-Driver is an unofficial, just-for-fun bot for friends. It is not affiliated with rally52.
-Race the daily stage at <a href="https://rally52.com">rally52.com</a>.</p>
+<p>Co-Driver is an unofficial fan project, not affiliated with rally52 or endorsed by it. Times are
+self-reported, for fun between friends. Race the daily stage at <a href="https://rally52.com">rally52.com</a>.</p>
 </footer>
 </main></body>
 </html>

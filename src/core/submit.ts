@@ -127,7 +127,7 @@ export class Submissions {
     const timeMs = parseTimeMs(input);
     if (timeMs === null) return { ok: false, reason: 'invalid-time' };
     const receivedAt = this.deps.clock.now();
-    // "Never more attempts than rally52 gives": /time is the one entry that isn't the game's own
+    // /time is the one entry that isn't the game's own
     // record, so it's refused once the day's attempts are used up. /undo frees a slot.
     const used = attemptsUsed(dayAttempts(this.deps.runs.attemptRuns(guildId, userId, stageDayOf(receivedAt))));
     if (used >= ATTEMPTS_PER_DAY) return { ok: false, reason: 'attempt-limit', day: stageDayOf(receivedAt), used };

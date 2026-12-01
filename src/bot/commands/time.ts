@@ -56,7 +56,7 @@ export const time: Command = {
           ctx.db,
           guildId,
           result.reason === 'attempt-limit'
-            ? `You've already logged ${ATTEMPTS_PER_DAY} attempts today (the game's limit), so this time wasn't recorded. Use \`/undo\` to replace your last \`/time\`.`
+            ? `You've already logged ${ATTEMPTS_PER_DAY} attempts today, so this time wasn't recorded. Use \`/undo\` to replace your last \`/time\`.`
             : 'That doesn\'t look like a time. Use minutes:seconds.milliseconds, e.g. `/time 1:23.456`.',
         ),
       );

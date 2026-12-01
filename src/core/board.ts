@@ -1,6 +1,6 @@
 /**
- * `/board clear` and `/board restore`: an admin voids a broken window of a day's board (rally52
- * broke the stage) or one player's time (an abused `/time`). Pure: picking the runs, the window, and
+ * `/board clear` and `/board restore`: an admin voids a broken window of a day's board (a problem with
+ * the stage) or one player's time (an abused `/time`). Pure: picking the runs, the window, and
  * the texts.
  *
  * - A **window** clear removes every counted run submitted in [from, to) UTC on that day, and frees
@@ -171,7 +171,7 @@ export function clearAnnouncement(req: ClearRequest, today: StageDay): string {
   const day = req.window.day === today ? "today's" : `${req.window.day}'s`;
   if (req.userId !== undefined) return `🧹 An admin removed a time from ${day} board.`;
   const what = req.window.wholeDay ? `${day} board` : `${day} board from ${windowText(req.window)}`;
-  return `🧹 An admin cleared ${what} because of a rally52 problem.`;
+  return `🧹 An admin cleared ${what}. Those attempts don't count.`;
 }
 
 export interface ClearSummary {

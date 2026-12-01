@@ -79,8 +79,9 @@ export async function handleMessageCreate(msg: ChatMessage, subs: Submissions, l
   const result = subs.fromMessage(share);
   if (!result) {
     // A share header in the watched channel that doesn't parse is most likely a rally52 format change. Say so (❓ and one value-free line) instead of staying silent.
+    if (!subs.followsEdit({ guildId: share.guildId, channelId: share.channelId, messageId: share.messageId })) return false;
     const d = diagnoseShare(share.content);
-    if (d.header && d.failure !== null && subs.followsEdit({ guildId: share.guildId, channelId: share.channelId, messageId: share.messageId })) {
+    if (d.header && d.failure !== null) {
       log(`Message ${share.messageId}: ${describeDiagnosis(d)}`);
       await setReaction(msg, UNREADABLE_EMOJI, true, log);
     }

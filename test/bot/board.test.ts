@@ -93,7 +93,7 @@ async function click(customId: string, userId = ADMIN) {
   return { reply: replies[0], update: updates[0] };
 }
 
-describe('/board clear, a time window (rally52 broke the stage)', () => {
+describe('/board clear, a time window (a problem with the stage)', () => {
   beforeEach(() => {
     time(A, '1:30.000', '00:10');
     time(B, '1:20.000', '00:49');
@@ -112,7 +112,7 @@ describe('/board clear, a time window (rally52 broke the stage)', () => {
     expect(r.update).toEqual({ content: 'Cleared 2 runs. `/board restore` undoes it. A note was posted in the rally channel.', components: [], allowedMentions: { parse: [] } });
     expect(counted()).toEqual(['A 85000']);
     expect(attemptsOf(A)).toBe(1); // freed
-    expect(announced).toEqual(["🧹 An admin cleared today's board from 00:00–00:50 UTC (19:00–19:50 EST) because of a rally52 problem."]);
+    expect(announced).toEqual(["🧹 An admin cleared today's board from 00:00–00:50 UTC (19:00–19:50 EST). Those attempts don't count."]);
     expect(changed).toBe(1);
   });
 
@@ -140,7 +140,7 @@ describe('/board clear, a time window (rally52 broke the stage)', () => {
     expect(p.content).toBe('This removes 3 runs by 2 players from 2026-11-17, the whole day. Those attempts are freed. Posted recaps are not edited.');
     await click(p.confirm!);
     expect(counted()).toEqual([]);
-    expect(announced).toEqual(["🧹 An admin cleared 2026-11-17's board because of a rally52 problem."]);
+    expect(announced).toEqual(["🧹 An admin cleared 2026-11-17's board. Those attempts don't count."]);
   });
 
   it('an empty window, or from ≥ to, or a malformed time: no buttons', async () => {

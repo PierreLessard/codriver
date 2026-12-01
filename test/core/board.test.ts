@@ -126,10 +126,10 @@ describe('texts', () => {
   });
   it('announcements name nobody', () => {
     expect(clearAnnouncement({ window: win('00:00', '00:50'), which: 'best' }, DAY)).toBe(
-      "🧹 An admin cleared today's board from 00:00–00:50 UTC (19:00–19:50 EST) because of a rally52 problem.",
+      "🧹 An admin cleared today's board from 00:00–00:50 UTC (19:00–19:50 EST). Those attempts don't count.",
     );
     expect(clearAnnouncement({ window: win(null, null), which: 'best' }, toStageDay('2026-11-18'))).toBe(
-      "🧹 An admin cleared 2026-11-17's board because of a rally52 problem.",
+      "🧹 An admin cleared 2026-11-17's board. Those attempts don't count.",
     );
     expect(clearAnnouncement({ window: win(null, null), userId: 'a', which: 'all' }, DAY)).toBe("🧹 An admin removed a time from today's board.");
   });

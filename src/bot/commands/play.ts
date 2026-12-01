@@ -1,5 +1,6 @@
 import { InteractionContextType, SlashCommandBuilder } from 'discord.js';
 import { stageDayOf } from '../../core/clock.js';
+import { RECAP_FOOTER } from '../../core/recap.js';
 import { periodWindow } from '../../core/standings.js';
 import { runsInWindow } from '../../db/leaderboard.js';
 import { safeStageLine } from '../recap.js';
@@ -9,7 +10,8 @@ import { replyEphemeral } from './reply.js';
 
 /** The public /play message: today's stage when someone has already shared a run, else a plain line. */
 export function playText(stageLine: string | null): string {
-  return stageLine ? `🏁 Today's stage: ${stageLine}.` : "🏁 Today's stage is up.";
+  const head = stageLine ? `🏁 Today's stage: ${stageLine}.` : "🏁 Today's stage is up.";
+  return `${head}\n-# ${RECAP_FOOTER}`;
 }
 
 export const play: Command = {

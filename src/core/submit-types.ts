@@ -115,7 +115,7 @@ export interface MessageResult {
   stale: ShareResult[];
 }
 
-/** rally52's attempts per player and day (every share text says `attempt k/3`). */
+/** Attempts a player can log in a day with `/time`. Pasted shares are never refused. */
 export const ATTEMPTS_PER_DAY = 3;
 /** In every variant but `ignored`, `stale` counts the blocks skipped as stale in the edited text. */
 export type EditResult =

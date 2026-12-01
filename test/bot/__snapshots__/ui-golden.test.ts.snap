@@ -232,7 +232,8 @@ exports[`command replies > play 1`] = `
       "type": 1,
     },
   ],
-  "content": "🏁 Today's stage is up.",
+  "content": "🏁 Today's stage is up.
+-# Co-Driver · unofficial, not affiliated with rally52",
 }
 `;
 

@@ -18,6 +18,11 @@ export default tseslint.config(
     },
   },
   {
+    // The bot talks to Discord only, through discord.js.
+    files: ['src/**/*.ts'],
+    rules: { 'no-restricted-globals': ['error', 'fetch', 'WebSocket', 'EventSource', 'XMLHttpRequest'] },
+  },
+  {
     files: ['src/core/**/*.ts'],
     rules: {
       // src/core stays pure: no Discord, no SQL.
