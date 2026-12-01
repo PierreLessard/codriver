@@ -1,0 +1,49 @@
+{
+  "name": "codriver",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Unofficial Discord bot for friends who race the daily rally52 stage: times, leaderboards, streaks and a daily recap. Not affiliated with rally52.",
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "leaderboard",
+    "rally52",
+    "unofficial"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PierreLessard/codriver.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/bot/main.ts",
+    "start": "node --env-file-if-exists=.env dist/bot/main.js",
+    "start:web": "node --env-file-if-exists=.env dist/web/main.js",
+    "web": "tsx --env-file-if-exists=.env src/web/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "lint": "tsc --noEmit && eslint .",
+    "register": "node --env-file-if-exists=.env dist/bot/register.js",
+    "preflight": "node --env-file-if-exists=.env dist/preflight-cli.js",
+    "backup": "node --env-file-if-exists=.env dist/db/backup-cli.js",
+    "backup:verify": "node --env-file-if-exists=.env dist/db/verify-cli.js --backups",
+    "db:check": "node --env-file-if-exists=.env dist/db/verify-cli.js --live",
+    "forget": "node --env-file-if-exists=.env dist/db/forget-cli.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  }
+}

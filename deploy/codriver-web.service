@@ -1,0 +1,43 @@
+# Co-Driver read-only web leaderboard, behind Caddy on 127.0.0.1.
+[Unit]
+Description=Co-Driver web leaderboard
+Wants=network-online.target
+After=network-online.target codriver-bot.service
+# Never give up restarting: unattended, a long outage (Discord, DNS) must not leave it stopped.
+# RestartSec and the backoff below keep the pace gentle.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=codriver
+Group=codriver
+WorkingDirectory=/opt/codriver
+# No EnvironmentFile on purpose: the web server never needs the bot token.
+Environment=NODE_ENV=production
+Environment=CODRIVER_DB=/var/lib/codriver/codriver.db
+# Refuse to start with a broken config: names the problem, never prints a value.
+ExecStartPre=/usr/local/bin/codriver-node dist/preflight-cli.js --service web
+ExecStart=/usr/local/bin/codriver-node dist/web/main.js --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=10
+# Back off up to 5 min between attempts (systemd 254+; older versions ignore these two and keep 10 s).
+RestartSteps=5
+RestartMaxDelaySec=5min
+
+# Hardening. It opens the database read-only, but SQLite in WAL mode still needs the -shm file
+# writable, so the data directory stays writable.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/codriver
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

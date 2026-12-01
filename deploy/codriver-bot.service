@@ -1,0 +1,46 @@
+# Co-Driver bot (unofficial rally52 companion).
+[Unit]
+Description=Co-Driver Discord bot
+Wants=network-online.target
+After=network-online.target
+# Never give up restarting: unattended, a long outage (Discord, DNS) must not leave it stopped.
+# RestartSec and the backoff below keep the pace gentle.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=codriver
+Group=codriver
+WorkingDirectory=/opt/codriver
+# Root-owned, mode 600, outside the repo: DISCORD_TOKEN, DISCORD_APP_ID, DISCORD_COMMAND_SCOPE=global, CODRIVER_DB.
+EnvironmentFile=/etc/codriver/env
+Environment=NODE_ENV=production
+# /usr/local/bin/codriver-node is a symlink to the Node binary.
+# Refuse to start with a broken config: names the problem, never prints a value.
+ExecStartPre=/usr/local/bin/codriver-node dist/preflight-cli.js --service bot
+ExecStart=/usr/local/bin/codriver-node dist/bot/main.js
+Restart=on-failure
+RestartSec=10
+# Back off up to 5 min between attempts (systemd 254+; older versions ignore these two and keep 10 s).
+RestartSteps=5
+RestartMaxDelaySec=5min
+# Stop gracefully (the bot closes the database on SIGTERM).
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# Hardening: the bot only writes its database directory.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/codriver
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

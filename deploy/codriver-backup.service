@@ -1,0 +1,25 @@
+# One online SQLite backup; run nightly by codriver-backup.timer.
+[Unit]
+Description=Co-Driver database backup
+
+[Service]
+Type=oneshot
+User=codriver
+Group=codriver
+WorkingDirectory=/opt/codriver
+Environment=NODE_ENV=production
+Environment=CODRIVER_DB=/var/lib/codriver/codriver.db
+# Keeps the newest 14 backups. These live on the same disk: copy them off the machine too.
+ExecStart=/usr/local/bin/codriver-node dist/db/backup-cli.js --dir /var/lib/codriver/backups --keep 14
+# Then opens the newest backup the way a restore would: full integrity_check, schema version, every
+# table. Runs only if the backup succeeded; a failure fails the unit (systemctl --failed shows it).
+ExecStart=/usr/local/bin/codriver-node dist/db/verify-cli.js --backups /var/lib/codriver/backups
+# No Restart=: a failed backup or check stays failed and visible. The timer tries again tomorrow.
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/codriver
+UMask=0077

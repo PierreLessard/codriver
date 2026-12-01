@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local data: the SQLite database (wherever CODRIVER_DB points inside the repo)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Secrets: real values live outside the repo. Only the fake example is tracked.
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
