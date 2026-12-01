@@ -1,9 +1,9 @@
 # Co-Driver
 
-A Discord bot for friends who race the daily stage on [rally52.com](https://rally52.com). Paste your
+A Discord bot to track a private leaderboard of [rally52.com](https://rally52.com). Paste your
 result in a channel and Co-Driver keeps the leaderboard, streaks, medals and a daily recap.
 
-> **Unofficial fan project.** Co-Driver is not affiliated with, endorsed by or supported by rally52.
+> **Unofficial project.** Co-Driver is not affiliated with, endorsed by or supported by rally52.
 > It only reads results that players choose to paste, and never connects to the game.
 > See [what it does and doesn't do](NOTICE.md).
 
@@ -88,15 +88,7 @@ the recap delay, the weekly recap, reminders, lead callouts and attempt summarie
   bot runs.
 - **Always on:** [`deploy/`](deploy/) has systemd units and a Caddy example for a Linux server.
 
-## Being a good neighbour
-
-Co-Driver is a notebook for friends, not a way into the game:
-
-- It makes no requests to rally52, and doesn't scrape, automate, embed or modify anything.
-- It uses none of the game's art, sound or code, and sends players to
-  [rally52.com](https://rally52.com) to play.
-- Its leaderboards are self-reported and just for fun. They aren't official results.
-- It's free and non-commercial.
+## Usage notes
 
 If you host it, please read [NOTICE.md](NOTICE.md), follow the game's
 [fair play rules](https://rally52.com/fair-play), and don't present your bot as official. If you run
